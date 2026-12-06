@@ -84,7 +84,7 @@ fn (m MatchData) get_all() []string {
 // If the pattern fails to parse an error is returned.
 pub fn compile(pattern string) !Regex {
 	mut error_code := int(0)
-	mut error_offset := usize(0)
+	mut error_offset := uint(0)
 	r := C.pcre2_compile(pattern.str, pattern.len, 0, &error_code, &error_offset, 0)
 	if isnil(r) {
 		return error(get_error_message('pcre2_compile()', pattern, error_code, int(error_offset)))
@@ -395,7 +395,7 @@ fn replace_matches(subject string, matches []string) string {
 // * An error is returned if a PCRE2 error occurs.
 fn (r &Regex) substitute(subject string, pos int, repl string, options int) !string {
 	mut outbuffer := []u8{len: 1024}
-	outlen := usize(outbuffer.len)
+	outlen := uint(outbuffer.len)
 	mut count := C.pcre2_substitute(r.re, subject.str, subject.len, pos, C.PCRE2_SUBSTITUTE_OVERFLOW_LENGTH | options,
 		0, 0, repl.str, repl.len, outbuffer.data, &outlen)
 	if count == C.PCRE2_ERROR_NOMEMORY {
